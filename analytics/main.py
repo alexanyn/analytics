@@ -41,7 +41,14 @@ def load_extra_keywords() -> dict:
     data = _read_json("categories.json", {})
     if isinstance(data, dict) and isinstance(data.get("categories"), dict): data = data["categories"]
     if not isinstance(data, dict): return {}
-    return {k: v for k, v in data.items() if isinstance(v, list) and all(isinstance(w, str) for w in v)}
+    # Ключи нормализуем к константам (GEOPOLITICS и т.д.): так их понимает
+    # classifiers.score_categories и не теряет пользовательские дополнения.
+    out = {}
+    for k, v in data.items():
+        if not isinstance(v, list) or not all(isinstance(w, str) for w in v):
+            continue
+        out[str(k).strip().upper()] = v
+    return out
 
 def load_recent():
     data = _read_json("recent_titles.json", [])
@@ -57,7 +64,7 @@ def save_recent(titles: list, shape: str) -> None:
 
 def collect_articles(sources: list) -> list:
     def one(s):
-        try: return tu.parse_entries(s["url"], s.get("name", ""), s.get("category"))
+        try: return tu.parse_entries(s["url"], s.get("name", ""), s.get("name") or s.get("category"))
         except Exception: return []
     with ThreadPoolExecutor(max_workers=10) as ex: results = list(ex.map(one, sources))
     return [a for chunk in results for a in chunk]
@@ -72,13 +79,25 @@ def deduplicate(articles: list, recent_titles: list) -> list:
     return out
 
 def classify_articles(articles: list, extra_kw: dict) -> dict:
+    from . import classifiers
     floor = datetime.min.replace(tzinfo=timezone.utc)
     articles.sort(key=lambda a: a["published"] or floor, reverse=True)
     pool = {c: [] for c in tu.CATEGORIES}
+    unclear = 0
     for a in articles:
-        cat = tu.classify(a["title"], a["summary"], a.get("hint"), extra_kw)
+        cat = classifiers.classify(
+            a["title"], a.get("summary", ""), a.get("source"), extra_kw
+        )
+        if cat == classifiers.UNCLEAR:
+            # Не подставляем «Геополитику» по умолчанию: материал с
+            # неуверенной рубрикой просто не публикуется.
+            unclear += 1
+            a["category"] = None
+            continue
         a["category"] = cat
-        pool[cat].append(a)
+        pool[classifiers.CATEGORY_RU[cat]].append(a)
+    if unclear:
+        log.info("Без уверенной рубрики (не публикуются): %d", unclear)
     return pool
 
 def resolve_article(a: dict) -> dict:
@@ -133,17 +152,26 @@ def translate_article(a: dict) -> dict:
         if desc and tu.is_generic_description(desc, strict_only=True):
             card2 = translators.make_russian_card(title, "")
             t_ru, desc, method = card2["title_ru"], tu.post_process_text(card2["description"]), card2["method"]
-        # Если заголовок всё ещё на английском, принудительно переводим
+        # Если заголовок всё ещё на английском, переводим, но НЕ генерируем
+        # описание по одному заголовку.
         if not tu.has_cyrillic(t_ru):
             card2 = translators.make_russian_card(title, "")
             t_ru = card2["title_ru"]
-            if not desc or desc == FALLBACK_DESC:
-                desc = card2["description"]
-            method = f"{method}+retry"
+            desc = ""
+            method = f"{method}+title_retry"
 
-        if (method == "raw" or not desc or not tu.has_cyrillic(desc) or tu.is_generic_description(desc, strict_only=True)):
-            desc, method = FALLBACK_DESC, "fallback"
-    except Exception: desc, method = FALLBACK_DESC, "fallback"
+        if method == "title_only":
+            # Полноценного текста нет — описание не сгенерировано.
+            a["incomplete"] = True
+            desc = ""
+        else:
+            a["incomplete"] = False
+            if (method == "raw" or not desc or not tu.has_cyrillic(desc)
+                    or tu.is_generic_description(desc, strict_only=True)):
+                desc, method = FALLBACK_DESC, "fallback"
+    except Exception:
+        desc, method = FALLBACK_DESC, "fallback"
+        a["incomplete"] = True
     a["title_ru"] = tu.strip_source_suffix(tu.post_process_text(t_ru), a.get("source", "")) or title
     a["description"] = desc
     a["method"] = f"{a.get('origin', 'title')}→{method}"
@@ -174,11 +202,22 @@ def send_to_telegram(messages: list) -> int:
         time.sleep(1)
     return sent
 
+def _log_status(status: str, article_count: int = 0, category_count: int = 0) -> None:
+    """Пишет метрику запуска. Раньше metrics.log_metrics не вызывался вовсе."""
+    try:
+        from . import metrics
+        metrics.log_metrics(status=status, article_count=article_count, category_count=category_count)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Не удалось записать метрику: %s", exc)
+
+
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     sources = load_sources()
     log.info("Источников: %d", len(sources))
-    if not sources: return 1
+    if not sources:
+        _log_status("error_no_sources")
+        return 1
     articles = collect_articles(sources)
     log.info("Собрано записей: %d", len(articles))
     recent, shape = load_recent()
@@ -186,7 +225,9 @@ def main() -> int:
     pool = classify_articles(articles, load_extra_keywords())
     candidates = [a for c in tu.CATEGORIES for a in pool[c]]
     log.info("Кандидатов: %d", len(candidates))
-    if not candidates: return 0
+    if not candidates:
+        _log_status("empty_no_candidates")
+        return 0
     with ThreadPoolExecutor(max_workers=RESOLVE_WORKERS) as ex: list(ex.map(resolve_article, candidates))
     dropped = Counter(a["drop"] for a in candidates if a.get("drop"))
     if dropped: log.info("Отсеяно: %s", dict(dropped))
@@ -196,10 +237,29 @@ def main() -> int:
     if not chosen: return 0
     with ThreadPoolExecutor(max_workers=TRANSLATE_WORKERS) as ex: list(ex.map(translate_article, chosen))
     log.info("Способы получения описаний: %s", dict(Counter(a["method"] for a in chosen)))
+    # Карточки без исходного текста лишены содержательного описания —
+    # не публикуем их в аналитическом дайджесте.
+    for c in tu.CATEGORIES:
+        by_cat[c] = [a for a in by_cat[c] if not a.get("incomplete")]
+    incomplete = len(chosen) - sum(len(v) for v in by_cat.values())
+    if incomplete:
+        log.info("Неполные карточки без исходного текста (не публикуются): %d", incomplete)
+    chosen = [a for c in tu.CATEGORIES for a in by_cat[c]]
+    if not chosen:
+        log.warning("Нет полноценных аналитических материалов — выпуск пропущен.")
+        _log_status("empty_no_publishable", article_count=0, category_count=0)
+        return 0
     messages = formatters.build_messages(by_cat)
     sent = send_to_telegram(messages)
     log.info("Отправлено сообщений: %d из %d", sent, len(messages))
     if sent: save_recent(recent + [a["title"] for a in chosen], shape)
+    # Метрики обязаны писаться при любом исходе — до этого save/лог
+    # отсутствовали вовсе, и dashboard показывал устаревшие данные.
+    _log_status(
+        "success" if sent == len(messages) and sent > 0 else "send_failed",
+        article_count=len(chosen),
+        category_count=len([c for c in tu.CATEGORIES if by_cat.get(c)]),
+    )
     return 0 if sent == len(messages) else 1
 
 if __name__ == "__main__":
