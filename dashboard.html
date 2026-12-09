@@ -43,14 +43,14 @@
 <body>
 <header>
   <h1>Analytics · Мониторинг</h1>
-  <div class="meta">Обновлено 08.12.2026 07:01 МСК</div>
+  <div class="meta">Обновлено 09.12.2026 07:01 МСК</div>
 </header>
 
 <div class="strip">
   <div class="cell"><span class="big mono">8</span><span class="label">Прогонов за 7 дней</span></div>
   <div class="cell"><span class="big mono">88%</span><span class="label">Успешных</span></div>
-  <div class="cell"><span class="big mono">9.8</span><span class="label">Ср. статей / дайджест</span></div>
-  <div class="cell"><span class="big mono">78</span><span class="label">Всего статей</span></div>
+  <div class="cell"><span class="big mono">10.2</span><span class="label">Ср. статей / дайджест</span></div>
+  <div class="cell"><span class="big mono">82</span><span class="label">Всего статей</span></div>
 </div>
 
 <main>
@@ -63,7 +63,8 @@
     <h2><span class="eyebrow">02</span> Последние прогоны</h2>
     <table>
       <thead><tr><th>Время</th><th>Статус</th><th class="num">Статей</th><th class="num">Длит.</th><th>Ошибки</th></tr></thead>
-      <tbody><tr><td class='mono'>08.12 07:01</td><td><span class="tag tag-ok">Отправлен</span></td><td class='mono num'>12</td><td class='mono num'>—</td><td class='dim'>—</td></tr>
+      <tbody><tr><td class='mono'>09.12 07:01</td><td><span class="tag tag-ok">Отправлен</span></td><td class='mono num'>11</td><td class='mono num'>—</td><td class='dim'>—</td></tr>
+<tr><td class='mono'>08.12 07:01</td><td><span class="tag tag-ok">Отправлен</span></td><td class='mono num'>12</td><td class='mono num'>—</td><td class='dim'>—</td></tr>
 <tr><td class='mono'>07.12 07:01</td><td><span class="tag tag-warn">Нет статей</span></td><td class='mono num'>0</td><td class='mono num'>—</td><td class='dim'>—</td></tr>
 <tr><td class='mono'>06.12 07:01</td><td><span class="tag tag-ok">Отправлен</span></td><td class='mono num'>8</td><td class='mono num'>—</td><td class='dim'>—</td></tr>
 <tr><td class='mono'>05.12 07:01</td><td><span class="tag tag-ok">Отправлен</span></td><td class='mono num'>12</td><td class='mono num'>—</td><td class='dim'>—</td></tr>
@@ -76,8 +77,7 @@
 <tr><td class='mono'>23.10 13:07</td><td><span class="tag tag-ok">Отправлен</span></td><td class='mono num'>12</td><td class='mono num'>23с</td><td class='dim'>—</td></tr>
 <tr><td class='mono'>23.10 13:04</td><td><span class="tag tag-ok">Отправлен</span></td><td class='mono num'>18</td><td class='mono num'>25с</td><td class='dim'>—</td></tr>
 <tr><td class='mono'>23.10 07:01</td><td><span class="tag tag-ok">Отправлен</span></td><td class='mono num'>29</td><td class='mono num'>31с</td><td class='dim'>—</td></tr>
-<tr><td class='mono'>22.10 07:01</td><td><span class="tag tag-ok">Отправлен</span></td><td class='mono num'>26</td><td class='mono num'>27с</td><td class='dim'>—</td></tr>
-<tr><td class='mono'>21.10 07:01</td><td><span class="tag tag-ok">Отправлен</span></td><td class='mono num'>24</td><td class='mono num'>24с</td><td class='dim'>—</td></tr></tbody>
+<tr><td class='mono'>22.10 07:01</td><td><span class="tag tag-ok">Отправлен</span></td><td class='mono num'>26</td><td class='mono num'>27с</td><td class='dim'>—</td></tr></tbody>
     </table>
   </section>
   
@@ -106,10 +106,10 @@
 new Chart(document.getElementById('itemsChart'), {
   type: 'line',
   data: {
-    labels: ["01.12", "02.12", "03.12", "04.12", "05.12", "06.12", "07.12", "08.12"],
+    labels: ["02.12", "03.12", "04.12", "05.12", "06.12", "07.12", "08.12", "09.12"],
     datasets: [{
       label: 'Статей в дайджесте',
-      data: [7, 13, 11, 15, 12, 8, 0, 12],
+      data: [13, 11, 15, 12, 8, 0, 12, 11],
       borderColor: '#F0A83C',
       backgroundColor: 'rgba(240,168,60,0.08)',
       borderWidth: 2, pointRadius: 3, fill: true, tension: 0.25,
