@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-07T18:58:49.646412",
+  "checked_at": "2026-12-15T01:17:04.133684",
   "stale_threshold_days": 7,
   "summary": {
     "total": 53,
-    "ok": 37,
-    "stale": 9,
+    "ok": 39,
+    "stale": 7,
     "dead": 1,
     "blocked": 6
   },
@@ -80,51 +80,11 @@
       "known_blocked": true
     },
     {
-      "url": "https://eng.globalaffairs.ru/feed/",
-      "source_name": "eng.globalaffairs.ru",
-      "status": "stale",
-      "entries_count": 50,
-      "latest_entry_age_days": 12.6,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:iea.org&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "stale",
-      "entries_count": 100,
-      "latest_entry_age_days": 7.3,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:hai.stanford.edu&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "stale",
-      "entries_count": 100,
-      "latest_entry_age_days": 17.5,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
       "url": "https://news.google.com/rss/search?q=site:valdaiclub.com&hl=ru&gl=RU&ceid=RU:ru",
       "source_name": "news.google.com",
       "status": "stale",
       "entries_count": 100,
-      "latest_entry_age_days": 19.4,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:instituteforpr.org&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "stale",
-      "entries_count": 100,
-      "latest_entry_age_days": 55.5,
+      "latest_entry_age_days": 26.7,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -134,17 +94,47 @@
       "source_name": "news.google.com",
       "status": "stale",
       "entries_count": 100,
-      "latest_entry_age_days": 133.5,
+      "latest_entry_age_days": 140.8,
       "http_status": 200,
       "error": null,
       "known_blocked": false
     },
     {
-      "url": "https://news.google.com/rss/search?q=site:ainowinstitute.org&hl=en-US&gl=US&ceid=US:en",
+      "url": "https://news.google.com/rss/search?q=site:instituteforpr.org&hl=en-US&gl=US&ceid=US:en",
       "source_name": "news.google.com",
       "status": "stale",
       "entries_count": 100,
-      "latest_entry_age_days": 152.5,
+      "latest_entry_age_days": 62.8,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:bruegel.org&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "stale",
+      "entries_count": 100,
+      "latest_entry_age_days": 12.7,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:sipri.org&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "stale",
+      "entries_count": 100,
+      "latest_entry_age_days": 7.6,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:osw.waw.pl&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "stale",
+      "entries_count": 100,
+      "latest_entry_age_days": 10.4,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -154,17 +144,7 @@
       "source_name": "ponarseurasia.org",
       "status": "stale",
       "entries_count": 10,
-      "latest_entry_age_days": 103.2,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://www.swp-berlin.org/en/SWPPublications.xml",
-      "source_name": "swp-berlin.org",
-      "status": "stale",
-      "entries_count": 100,
-      "latest_entry_age_days": 13.4,
+      "latest_entry_age_days": 110.5,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -174,7 +154,7 @@
       "source_name": "about.bnef.com",
       "status": "ok",
       "entries_count": 10,
-      "latest_entry_age_days": 4.0,
+      "latest_entry_age_days": 0.7,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -184,7 +164,7 @@
       "source_name": "carbonbrief.org",
       "status": "ok",
       "entries_count": 12,
-      "latest_entry_age_days": 0.1,
+      "latest_entry_age_days": 1.0,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -194,7 +174,7 @@
       "source_name": "chathamhouse.org",
       "status": "ok",
       "entries_count": 50,
-      "latest_entry_age_days": 3.2,
+      "latest_entry_age_days": 0.5,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -204,7 +184,17 @@
       "source_name": "econs.online",
       "status": "ok",
       "entries_count": 20,
-      "latest_entry_age_days": 3.5,
+      "latest_entry_age_days": 2.7,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://eng.globalaffairs.ru/feed/",
+      "source_name": "eng.globalaffairs.ru",
+      "status": "ok",
+      "entries_count": 50,
+      "latest_entry_age_days": 0.8,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -214,147 +204,7 @@
       "source_name": "foreignaffairs.com",
       "status": "ok",
       "entries_count": 20,
-      "latest_entry_age_days": 0.4,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:sipri.org&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "ok",
-      "entries_count": 100,
-      "latest_entry_age_days": 0.3,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:dgap.org&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "ok",
-      "entries_count": 100,
-      "latest_entry_age_days": 3.2,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:lowyinstitute.org&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "ok",
-      "entries_count": 100,
-      "latest_entry_age_days": 0.6,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:cepr.org+OR+site:voxeu.org&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "ok",
-      "entries_count": 100,
-      "latest_entry_age_days": 2.6,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:edelman.com&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "ok",
-      "entries_count": 100,
-      "latest_entry_age_days": 0.3,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:lawfaremedia.org&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "ok",
-      "entries_count": 100,
-      "latest_entry_age_days": 1.1,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:rand.org&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "ok",
-      "entries_count": 100,
-      "latest_entry_age_days": 0.2,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:orfonline.org&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "ok",
-      "entries_count": 100,
-      "latest_entry_age_days": 2.5,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:eastasiaforum.org&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "ok",
-      "entries_count": 100,
-      "latest_entry_age_days": 0.9,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:merics.org&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "ok",
-      "entries_count": 100,
-      "latest_entry_age_days": 4.2,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:piie.com&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "ok",
-      "entries_count": 100,
-      "latest_entry_age_days": 0.0,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:thedrum.com&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "ok",
-      "entries_count": 100,
-      "latest_entry_age_days": 0.1,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:csis.org&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "ok",
-      "entries_count": 100,
-      "latest_entry_age_days": 0.9,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:iiss.org&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "ok",
-      "entries_count": 100,
-      "latest_entry_age_days": 4.4,
+      "latest_entry_age_days": 0.7,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -364,47 +214,37 @@
       "source_name": "news.google.com",
       "status": "ok",
       "entries_count": 100,
-      "latest_entry_age_days": 3.5,
+      "latest_entry_age_days": 0.0,
       "http_status": 200,
       "error": null,
       "known_blocked": false
     },
     {
-      "url": "https://news.google.com/rss/search?q=site:jamestown.org&hl=en-US&gl=US&ceid=US:en",
+      "url": "https://news.google.com/rss/search?q=site:iiss.org&hl=en-US&gl=US&ceid=US:en",
       "source_name": "news.google.com",
       "status": "ok",
       "entries_count": 100,
-      "latest_entry_age_days": 0.3,
+      "latest_entry_age_days": 0.5,
       "http_status": 200,
       "error": null,
       "known_blocked": false
     },
     {
-      "url": "https://news.google.com/rss/search?q=site:woodmac.com&hl=en-US&gl=US&ceid=US:en",
+      "url": "https://news.google.com/rss/search?q=site:iea.org&hl=en-US&gl=US&ceid=US:en",
       "source_name": "news.google.com",
       "status": "ok",
       "entries_count": 100,
-      "latest_entry_age_days": 5.3,
+      "latest_entry_age_days": 3.7,
       "http_status": 200,
       "error": null,
       "known_blocked": false
     },
     {
-      "url": "https://news.google.com/rss/search?q=site:ecfr.eu&hl=en-US&gl=US&ceid=US:en",
+      "url": "https://news.google.com/rss/search?q=site:ainowinstitute.org&hl=en-US&gl=US&ceid=US:en",
       "source_name": "news.google.com",
       "status": "ok",
       "entries_count": 100,
-      "latest_entry_age_days": 3.2,
-      "http_status": 200,
-      "error": null,
-      "known_blocked": false
-    },
-    {
-      "url": "https://news.google.com/rss/search?q=site:cfr.org&hl=en-US&gl=US&ceid=US:en",
-      "source_name": "news.google.com",
-      "status": "ok",
-      "entries_count": 100,
-      "latest_entry_age_days": 1.9,
+      "latest_entry_age_days": 1.0,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -414,27 +254,177 @@
       "source_name": "news.google.com",
       "status": "ok",
       "entries_count": 100,
-      "latest_entry_age_days": 0.2,
+      "latest_entry_age_days": 4.9,
       "http_status": 200,
       "error": null,
       "known_blocked": false
     },
     {
-      "url": "https://news.google.com/rss/search?q=site:bruegel.org&hl=en-US&gl=US&ceid=US:en",
+      "url": "https://news.google.com/rss/search?q=site:edelman.com&hl=en-US&gl=US&ceid=US:en",
       "source_name": "news.google.com",
       "status": "ok",
       "entries_count": 100,
-      "latest_entry_age_days": 4.1,
+      "latest_entry_age_days": 3.6,
       "http_status": 200,
       "error": null,
       "known_blocked": false
     },
     {
-      "url": "https://news.google.com/rss/search?q=site:osw.waw.pl&hl=en-US&gl=US&ceid=US:en",
+      "url": "https://news.google.com/rss/search?q=site:merics.org&hl=en-US&gl=US&ceid=US:en",
       "source_name": "news.google.com",
       "status": "ok",
       "entries_count": 100,
-      "latest_entry_age_days": 5.3,
+      "latest_entry_age_days": 0.4,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:hai.stanford.edu&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "ok",
+      "entries_count": 100,
+      "latest_entry_age_days": 0.4,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:cepr.org+OR+site:voxeu.org&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "ok",
+      "entries_count": 100,
+      "latest_entry_age_days": 4.0,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:jamestown.org&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "ok",
+      "entries_count": 100,
+      "latest_entry_age_days": 0.4,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:cfr.org&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "ok",
+      "entries_count": 100,
+      "latest_entry_age_days": 0.4,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:woodmac.com&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "ok",
+      "entries_count": 100,
+      "latest_entry_age_days": 0.3,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:csis.org&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "ok",
+      "entries_count": 100,
+      "latest_entry_age_days": 3.1,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:rand.org&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "ok",
+      "entries_count": 100,
+      "latest_entry_age_days": 0.1,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:eastasiaforum.org&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "ok",
+      "entries_count": 100,
+      "latest_entry_age_days": 1.6,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:thedrum.com&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "ok",
+      "entries_count": 100,
+      "latest_entry_age_days": 3.4,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:ecfr.eu&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "ok",
+      "entries_count": 100,
+      "latest_entry_age_days": 3.7,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:piie.com&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "ok",
+      "entries_count": 100,
+      "latest_entry_age_days": 4.3,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:lowyinstitute.org&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "ok",
+      "entries_count": 100,
+      "latest_entry_age_days": 1.0,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:dgap.org&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "ok",
+      "entries_count": 100,
+      "latest_entry_age_days": 3.0,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:orfonline.org&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "ok",
+      "entries_count": 100,
+      "latest_entry_age_days": 0.5,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=site:lawfaremedia.org&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "news.google.com",
+      "status": "ok",
+      "entries_count": 100,
+      "latest_entry_age_days": 0.4,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -444,7 +434,7 @@
       "source_name": "page.org",
       "status": "ok",
       "entries_count": 10,
-      "latest_entry_age_days": 3.9,
+      "latest_entry_age_days": 0.3,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -454,7 +444,7 @@
       "source_name": "prdaily.com",
       "status": "ok",
       "entries_count": 25,
-      "latest_entry_age_days": 0.1,
+      "latest_entry_age_days": 0.4,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -464,7 +454,7 @@
       "source_name": "project-syndicate.org",
       "status": "ok",
       "entries_count": 20,
-      "latest_entry_age_days": 0.2,
+      "latest_entry_age_days": 0.3,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -474,7 +464,7 @@
       "source_name": "ragan.com",
       "status": "ok",
       "entries_count": 25,
-      "latest_entry_age_days": 0.3,
+      "latest_entry_age_days": 0.6,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -484,7 +474,7 @@
       "source_name": "spinsucks.com",
       "status": "ok",
       "entries_count": 150,
-      "latest_entry_age_days": 4.3,
+      "latest_entry_age_days": 4.5,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -494,7 +484,17 @@
       "source_name": "stratechery.com",
       "status": "ok",
       "entries_count": 10,
-      "latest_entry_age_days": 0.3,
+      "latest_entry_age_days": 0.6,
+      "http_status": 200,
+      "error": null,
+      "known_blocked": false
+    },
+    {
+      "url": "https://www.swp-berlin.org/en/SWPPublications.xml",
+      "source_name": "swp-berlin.org",
+      "status": "ok",
+      "entries_count": 100,
+      "latest_entry_age_days": 4.7,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -504,7 +504,7 @@
       "source_name": "technologyreview.com",
       "status": "ok",
       "entries_count": 10,
-      "latest_entry_age_days": 0.0,
+      "latest_entry_age_days": 0.3,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -514,7 +514,7 @@
       "source_name": "thediplomat.com",
       "status": "ok",
       "entries_count": 96,
-      "latest_entry_age_days": 0.1,
+      "latest_entry_age_days": 0.4,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -524,7 +524,7 @@
       "source_name": "warontherocks.com",
       "status": "ok",
       "entries_count": 100,
-      "latest_entry_age_days": 0.4,
+      "latest_entry_age_days": 0.2,
       "http_status": 200,
       "error": null,
       "known_blocked": false
@@ -534,7 +534,7 @@
       "source_name": "worldpoliticsreview.com",
       "status": "ok",
       "entries_count": 10,
-      "latest_entry_age_days": 0.0,
+      "latest_entry_age_days": 0.1,
       "http_status": 200,
       "error": null,
       "known_blocked": false
