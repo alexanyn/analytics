@@ -252,11 +252,19 @@ def main() -> int:
     messages = formatters.build_messages(by_cat)
     sent = send_to_telegram(messages)
     log.info("Отправлено сообщений: %d из %d", sent, len(messages))
-    if sent: save_recent(recent + [a["title"] for a in chosen], shape)
+    # В dry-run ничего не отправлено: нельзя помечать материалы как
+    # опубликованные, иначе следующая реальная выдача их отбросит
+    # как дубли, а метрики покажут ложный success.
+    if sent and not DRY_RUN:
+        save_recent(recent + [a["title"] for a in chosen], shape)
     # Метрики обязаны писаться при любом исходе — до этого save/лог
     # отсутствовали вовсе, и dashboard показывал устаревшие данные.
+    if DRY_RUN:
+        status = "dry_run"
+    else:
+        status = "success" if sent == len(messages) and sent > 0 else "send_failed"
     _log_status(
-        "success" if sent == len(messages) and sent > 0 else "send_failed",
+        status,
         article_count=len(chosen),
         category_count=len([c for c in tu.CATEGORIES if by_cat.get(c)]),
     )

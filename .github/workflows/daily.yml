@@ -66,6 +66,9 @@ jobs:
           python3 generate_dashboard.py || true
 
       - name: Commit metrics and dashboard
+        # Тестовый dry-run не должен оставлять в репозитории записи о
+        # «выпуске» и помечать материалы как опубликованные.
+        if: ${{ !inputs.dry_run }}
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
