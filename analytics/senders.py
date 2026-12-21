@@ -1,20 +1,24 @@
-import re
 # analytics/senders.py
-import time
-import requests
-import logging
-from typing import List, Dict
+"""Низкоуровневая отправка в Telegram.
 
-from .models import Article
-from .formatters import article_to_html, get_category_emoji, get_category_russian_name
-from .classifiers import CATEGORY_ORDER
+Модуль намеренно не зависит от formatters/models: им пользуются и
+основной дайджест (analytics.main), и алерты (analytics.metrics).
+Раньше здесь были импорты несуществующих функций, из-за чего модуль
+не импортировался вовсе, а диагностика отправки никогда не попадала
+в лог.
+"""
+import time
+import logging
+from typing import List
+
+import requests
 
 logger = logging.getLogger("analytics_digest")
 
-SEPARATOR = "─" * 16
+CHUNK_LIMIT = 32000
 
 
-def _pack_lines_into_chunks(text: str, limit: int = 32000) -> List[str]:
+def _pack_lines_into_chunks(text: str, limit: int = CHUNK_LIMIT) -> List[str]:
     lines = text.split("\n")
     chunks = []
     current = []
@@ -31,7 +35,8 @@ def _pack_lines_into_chunks(text: str, limit: int = 32000) -> List[str]:
 
 
 def _send_one_chunk(chat_id, chunk, token: str) -> bool:
-    if not chunk.strip():
+    """Отправляет один чанк и подтверждает успех по ответу API."""
+    if not chunk or not chunk.strip():
         return False
     html_for_api = chunk.replace("\n", "<br>")
     url = f"https://api.telegram.org/bot{token}/sendRichMessage"
@@ -68,7 +73,11 @@ def _send_one_chunk(chat_id, chunk, token: str) -> bool:
                 logger.warning(f"Серверная ошибка {response.status_code}, ждём {wait_time}с...")
                 time.sleep(wait_time)
                 continue
-            logger.error(f"Telegram ошибка {response.status_code}: {data.get('description', data)}")
+            logger.error(
+                "Telegram ошибка %s: %s",
+                response.status_code,
+                data.get("description", data),
+            )
             return False
         except requests.exceptions.Timeout:
             wait_time = 5 * (attempt + 1)
@@ -85,50 +94,17 @@ def _send_one_chunk(chat_id, chunk, token: str) -> bool:
     return False
 
 
-def send_to_telegram(articles_by_category: Dict[str, List[Article]], token: str, chat_id: str, cache: dict) -> bool:
-    if not articles_by_category:
+def send_html(html: str, token: str, chat_id: str) -> bool:
+    """Отправляет готовый HTML, разбивая его по лимиту Telegram."""
+    if not html.strip():
         return False
-
-    full_html = "📊 <b>АНАЛИТИЧЕСКИЙ ДАЙДЖЕСТ</b>\n\n"
-    first_category = True
-
-    # Итерируемся в фиксированном порядке, пропуская пустые категории
-    for category in CATEGORY_ORDER:
-        if category not in articles_by_category:
-            continue
-        articles = articles_by_category[category]
-        if not articles:
-            continue
-
-        emoji = get_category_emoji(category)
-        cat_display = get_category_russian_name(category)
-
-        if not first_category:
-            full_html += "\n" + SEPARATOR + "\n\n"
-        full_html += f"{emoji} <b>{cat_display}</b>\n\n"
-
-        articles = articles[:5]
-        for i, article in enumerate(articles):
-            full_html += article_to_html(article, cache)
-            if i < len(articles) - 1:
-                full_html += "\n\n" + SEPARATOR + "\n\n"
-        first_category = False
-
-    if not full_html.strip():
-        logger.error("Empty digest HTML")
-        return False
-    if len(full_html) <= 32000:
-        return _send_one_chunk(chat_id, full_html, token)
-
-    chunks = _pack_lines_into_chunks(full_html, limit=32000)
+    chunks = [html] if len(html) <= CHUNK_LIMIT else _pack_lines_into_chunks(html)
     all_ok = True
     for i, chunk in enumerate(chunks):
         if i > 0:
             time.sleep(1)
-        chunk_ok = _send_one_chunk(chat_id, chunk, token)
-        all_ok = chunk_ok and all_ok
-    if all_ok:
-        logger.info(f"Sent {len(chunks)} messages, {sum(len(a) for a in articles_by_category.values())} articles")
-    else:
-        logger.error("Some chunks failed")
+        ok = _send_one_chunk(chat_id, chunk, token)
+        all_ok = ok and all_ok
+    if not all_ok:
+        logger.error("Часть чанков не подтверждена Telegram API")
     return all_ok

@@ -6,9 +6,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 import requests
 try:
-    from . import formatters, text_utils as tu, translators
+    from . import formatters, senders, text_utils as tu, translators
 except ImportError:
-    import formatters, text_utils as tu, translators
+    import formatters, senders, text_utils as tu, translators
 
 log = logging.getLogger("analytics")
 ROOT = Path(__file__).resolve().parent.parent
@@ -177,28 +177,21 @@ def translate_article(a: dict) -> dict:
     a["method"] = f"{a.get('origin', 'title')}→{method}"
     return a
 
-def _tg(method: str, payload: dict) -> requests.Response:
-    token = os.environ["TELEGRAM_BOT_TOKEN"].strip()
-    return requests.post(f"https://api.telegram.org/bot{token}/{method}", json=payload, timeout=30)
-
 def send_to_telegram(messages: list) -> int:
     if DRY_RUN:
         for m in messages: print("─" * 60 + "\n" + m)
         return len(messages)
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not chat_id or not os.environ.get("TELEGRAM_BOT_TOKEN"): return 0
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not chat_id or not token: return 0
     sent = 0
     for m in messages:
-        html_for_api = m.replace("\n", "<br>")
-        payload = {"chat_id": chat_id, "rich_message": {"html": html_for_api}}
-        for _ in range(3):
-            try:
-                r = _tg("sendRichMessage", payload)
-                if r.status_code == 200: sent += 1; break
-                if r.status_code == 429: time.sleep(5); continue
-                log.error("Telegram %s: %s", r.status_code, r.text[:200])
-                break
-            except Exception: time.sleep(3)
+        # send_html проверяет ответ API (ok + message_id/chat_type) и сам
+        # разбивает длинное сообщение на чанки.
+        if senders.send_html(m, token, chat_id):
+            sent += 1
+        else:
+            log.error("Telegram API не подтвердил отправку сообщения")
         time.sleep(1)
     return sent
 
