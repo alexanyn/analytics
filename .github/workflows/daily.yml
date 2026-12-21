@@ -2,6 +2,12 @@ name: Analytics Digest Daily
 
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Проверка без отправки в Telegram'
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   digest:
@@ -16,10 +22,33 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
+      - name: Install Python dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      # Браузер нужен только как резервный способ достать текст статьи
+      # (Playwright используется после Jina Reader). Установка НЕ должна
+      # ронять выпуск: --with-deps вызывает apt-get update, а внешние
+      # apt-репозитории (например, packages.microsoft.com) периодически
+      # отвечают 403, и тогда падал весь workflow ещё до запуска дайджеста.
+      - name: Install Playwright browser (best effort)
+        continue-on-error: true
         run: |
-          pip install --no-cache-dir -r requirements.txt
-          playwright install chromium --with-deps
+          # Сначала без apt-get: системные библиотеки Chromium уже есть на runner-образе.
+          playwright install chromium || playwright install chromium --with-deps || echo "Playwright недоступен — работаем без резервного браузера"
+
+      - name: Check Playwright availability
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          try:
+              from playwright.sync_api import sync_playwright
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(headless=True)
+                  browser.close()
+              print("Playwright: OK")
+          except Exception as exc:
+              print(f"Playwright недоступен ({exc}); дайджест продолжит работу без него")
+          PY
 
       - name: Run analytics digest
         env:
@@ -28,6 +57,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: |
           python -m analytics.main
 
